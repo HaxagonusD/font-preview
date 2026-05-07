@@ -6,7 +6,7 @@
 <title>Font Pairings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=Montserrat:wght@400;700;900&family=Merriweather:ital,wght@0,300;0,700;1,300&family=Oswald:wght@400;600&family=Lato:wght@300;400;700&family=Raleway:wght@200;400;700&family=Open+Sans:wght@300;400;600&family=Roboto+Slab:wght@400;700&family=Roboto:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;700&family=Josefin+Sans:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Archivo+Black&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=Montserrat:wght@400;700;900&family=Merriweather:ital,wght@0,300;0,700;1,300&family=Oswald:wght@400;600&family=Lato:wght@300;400;700&family=Raleway:wght@200;400;700&family=Open+Sans:wght@300;400;600&family=Roboto+Slab:wght@400;700&family=Roboto:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;700&family=Josefin+Sans:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Archivo+Black&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pacifico&family=Quicksand:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -186,6 +186,25 @@
   .s10 .heading { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; }
   .s10 .body-text { font-family: 'Space Mono', monospace; font-size: clamp(0.75rem, 1.1vw, 1rem); line-height: 1.9; }
   .s10 .label, .s10 .font-names { color: #39ff5a; }
+
+  /* 11 Dancing Script + Josefin Sans */
+  .s11 { background: #1a0f0a; color: #fff5ee; }
+  .s11 .heading { font-family: 'Dancing Script', cursive; font-weight: 700; font-size: clamp(3.5rem, 10vw, 10rem); line-height: 1.1; }
+  .s11 .body-text { font-family: 'Josefin Sans', sans-serif; font-weight: 300; letter-spacing: 0.06em; }
+  .s11 .label, .s11 .font-names { color: #e8956d; }
+
+  /* 12 Great Vibes + Cormorant Garamond */
+  .s12 { background: #0e0c10; color: #f0ebf8; }
+  .s12 .heading { font-family: 'Great Vibes', cursive; font-weight: 400; font-size: clamp(3.5rem, 11vw, 11rem); line-height: 1.15; }
+  .s12 .body-text { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(1rem, 1.7vw, 1.5rem); font-style: italic; line-height: 1.7; }
+  .s12 .label, .s12 .font-names { color: #b89fd4; }
+
+  /* 13 Pacifico + Quicksand */
+  .s13 { background: #fff8f0; color: #2a1a0a; }
+  .s13 .heading { font-family: 'Pacifico', cursive; font-weight: 400; font-size: clamp(2.8rem, 8vw, 8rem); line-height: 1.2; }
+  .s13 .body-text { font-family: 'Quicksand', sans-serif; font-weight: 300; color: #3a2a1a; }
+  .s13 .label, .s13 .font-names { color: #e07840; opacity: 0.7; }
+  .s13 .slide-number { color: rgba(0,0,0,0.2); }
 </style>
 </head>
 <body>
@@ -263,6 +282,27 @@
     <div class="heading">Built different.</div>
     <div class="body-text">Space Grotesk and Space Mono share a quirky, technical DNA that reads as modern and intentional. The monospace body text gives code-like legibility to prose — ideal for developer tools, portfolios, and anything that wants to feel built rather than designed.</div>
     <div class="font-names">Space Grotesk &nbsp;+&nbsp; Space Mono</div>
+  </div>
+
+  <div class="slide s11">
+    <div class="label">Pairing 11 — Casual Script</div>
+    <div class="heading">Made with love.</div>
+    <div class="body-text">Dancing Script brings a warm, handwritten quality that feels personal without being fussy. Josefin Sans keeps the body text grounded — its geometric precision is the perfect straight man to the script's expressive personality. Ideal for food, lifestyle, and creative brands.</div>
+    <div class="font-names">Dancing Script &nbsp;+&nbsp; Josefin Sans</div>
+  </div>
+
+  <div class="slide s12">
+    <div class="label">Pairing 12 — Formal Calligraphy</div>
+    <div class="heading">Forever begins here.</div>
+    <div class="body-text"><em>Great Vibes commands a room the way fine calligraphy does — with quiet authority and impossible elegance. Cormorant Garamond matches its refinement in the body, drawing from centuries of French typographic tradition. Reserved for occasions that matter.</em></div>
+    <div class="font-names">Great Vibes &nbsp;+&nbsp; Cormorant Garamond</div>
+  </div>
+
+  <div class="slide s13">
+    <div class="label">Pairing 13 — Retro Friendly</div>
+    <div class="heading">Good vibes only.</div>
+    <div class="body-text">Pacifico arrives with the energy of a 1950s diner sign — warm, rounded, impossibly cheerful. Quicksand carries that same roundness into the body text, keeping the whole composition soft and approachable. Built for brands that take fun seriously.</div>
+    <div class="font-names">Pacifico &nbsp;+&nbsp; Quicksand</div>
   </div>
 
 </div>
