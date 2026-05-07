@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Font Pairings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=Montserrat:wght@400;700;900&family=Merriweather:ital,wght@0,300;0,700;1,300&family=Oswald:wght@400;600&family=Lato:wght@300;400;700&family=Raleway:wght@200;400;700&family=Open+Sans:wght@300;400;600&family=Roboto+Slab:wght@400;700&family=Roboto:wght@300;400;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;700&family=Josefin+Sans:wght@300;400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Archivo+Black&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&family=Space+Grotesk:wght@300;400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #0a0a0a;
+  }
+
+  .slideshow {
+    width: 100%; height: 100%;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8vw;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.6s ease;
+  }
+
+  .slide.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .slide-number {
+    position: fixed;
+    top: 2.5rem;
+    right: 3rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    color: rgba(255,255,255,0.3);
+    z-index: 100;
+  }
+
+  .label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2.5rem;
+    opacity: 0.5;
+  }
+
+  .heading {
+    font-size: clamp(3rem, 9vw, 9rem);
+    line-height: 1.05;
+    margin-bottom: 2.5rem;
+    max-width: 14ch;
+  }
+
+  .body-text {
+    font-size: clamp(1rem, 1.6vw, 1.4rem);
+    line-height: 1.75;
+    max-width: 52ch;
+    opacity: 0.8;
+  }
+
+  .font-names {
+    position: fixed;
+    bottom: 2.5rem;
+    left: 8vw;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.35;
+  }
+
+  /* Nav arrows */
+  .nav {
+    position: fixed;
+    bottom: 2rem;
+    right: 3rem;
+    display: flex;
+    gap: 1rem;
+    z-index: 100;
+  }
+
+  .nav button {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.7);
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .nav button:hover {
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+  }
+
+  /* Progress bar */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: rgba(255,255,255,0.6);
+    transition: width 0.4s ease;
+    z-index: 200;
+  }
+
+  /* ── Slide themes ── */
+  /* 1 Playfair + Source Sans 3 */
+  .s1 { background: #1a1108; color: #f5ede0; }
+  .s1 .heading { font-family: 'Playfair Display', serif; font-weight: 700; }
+  .s1 .body-text { font-family: 'Source Sans 3', sans-serif; font-weight: 300; }
+  .s1 .label, .s1 .font-names { color: #c8a96e; }
+
+  /* 2 Montserrat + Merriweather */
+  .s2 { background: #0d1a2a; color: #e8f0f8; }
+  .s2 .heading { font-family: 'Montserrat', sans-serif; font-weight: 900; }
+  .s2 .body-text { font-family: 'Merriweather', serif; font-weight: 300; font-size: clamp(0.9rem, 1.4vw, 1.2rem); }
+  .s2 .label, .s2 .font-names { color: #5b9bd5; }
+
+  /* 3 Oswald + Lato */
+  .s3 { background: #111111; color: #f0f0f0; }
+  .s3 .heading { font-family: 'Oswald', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: -0.01em; }
+  .s3 .body-text { font-family: 'Lato', sans-serif; font-weight: 300; }
+  .s3 .label, .s3 .font-names { color: #e63946; }
+
+  /* 4 Raleway + Open Sans */
+  .s4 { background: #0f0f1a; color: #f0eeff; }
+  .s4 .heading { font-family: 'Raleway', sans-serif; font-weight: 200; letter-spacing: 0.04em; }
+  .s4 .body-text { font-family: 'Open Sans', sans-serif; font-weight: 300; }
+  .s4 .label, .s4 .font-names { color: #9b8de8; }
+
+  /* 5 Roboto Slab + Roboto */
+  .s5 { background: #f5f5f5; color: #1a1a1a; }
+  .s5 .heading { font-family: 'Roboto Slab', serif; font-weight: 700; }
+  .s5 .body-text { font-family: 'Roboto', sans-serif; font-weight: 300; color: #333; }
+  .s5 .label, .s5 .font-names { color: #e53935; }
+  .s5 .slide-number { color: rgba(0,0,0,0.25); }
+
+  /* 6 EB Garamond + Nunito */
+  .s6 { background: #1c1508; color: #f0e8d5; }
+  .s6 .heading { font-family: 'EB Garamond', serif; font-weight: 400; font-style: italic; }
+  .s6 .body-text { font-family: 'Nunito', sans-serif; font-weight: 300; }
+  .s6 .label, .s6 .font-names { color: #d4a843; }
+
+  /* 7 Josefin Sans + Crimson Text */
+  .s7 { background: #1a0f14; color: #f5e8ec; }
+  .s7 .heading { font-family: 'Josefin Sans', sans-serif; font-weight: 300; letter-spacing: 0.12em; text-transform: uppercase; }
+  .s7 .body-text { font-family: 'Crimson Text', serif; font-size: clamp(1.1rem, 1.8vw, 1.6rem); font-weight: 400; line-height: 1.6; }
+  .s7 .label, .s7 .font-names { color: #c9566e; }
+
+  /* 8 Archivo Black + Libre Baskerville */
+  .s8 { background: #f2f0eb; color: #111; }
+  .s8 .heading { font-family: 'Archivo Black', sans-serif; font-weight: 400; line-height: 0.95; }
+  .s8 .body-text { font-family: 'Libre Baskerville', serif; font-weight: 400; color: #333; font-size: clamp(0.85rem, 1.3vw, 1.1rem); }
+  .s8 .label, .s8 .font-names { color: #1a1a1a; opacity: 0.4; }
+  .s8 .slide-number { color: rgba(0,0,0,0.2); }
+
+  /* 9 DM Serif Display + DM Sans */
+  .s9 { background: #0c1618; color: #e8f4f1; }
+  .s9 .heading { font-family: 'DM Serif Display', serif; font-weight: 400; }
+  .s9 .body-text { font-family: 'DM Sans', sans-serif; font-weight: 300; }
+  .s9 .label, .s9 .font-names { color: #4db6a0; }
+
+  /* 10 Space Grotesk + Space Mono */
+  .s10 { background: #080810; color: #d0ffd6; }
+  .s10 .heading { font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em; }
+  .s10 .body-text { font-family: 'Space Mono', monospace; font-size: clamp(0.75rem, 1.1vw, 1rem); line-height: 1.9; }
+  .s10 .label, .s10 .font-names { color: #39ff5a; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+<div class="slide-number" id="slideNum">01 / 10</div>
+
+<div class="slideshow" id="slideshow">
+
+  <div class="slide s1 active">
+    <div class="label">Pairing 01 — Elegant Editorial</div>
+    <div class="heading">Type is the voice of the page.</div>
+    <div class="body-text">Good typography begins with the right typeface for the job — one that doesn't call attention to itself, but makes the reading feel effortless, warm, and precise. Source Sans 3 pairs with Playfair's high contrast to keep the page grounded.</div>
+    <div class="font-names">Playfair Display &nbsp;+&nbsp; Source Sans 3</div>
+  </div>
+
+  <div class="slide s2">
+    <div class="label">Pairing 02 — Structured Authority</div>
+    <div class="heading">Bold ideas need a steady hand.</div>
+    <div class="body-text">Montserrat's geometric precision at display size commands attention, while Merriweather's sturdy serifs give long-form content the rhythm and warmth it needs to hold a reader through every paragraph.</div>
+    <div class="font-names">Montserrat &nbsp;+&nbsp; Merriweather</div>
+  </div>
+
+  <div class="slide s3">
+    <div class="label">Pairing 03 — Strong & Direct</div>
+    <div class="heading">No fluff. Just signal.</div>
+    <div class="body-text">Oswald's condensed weight creates maximum impact in minimal horizontal space. Lato's open, friendly proportions keep the body readable at any size — a workhorse combination for editorial and news contexts.</div>
+    <div class="font-names">Oswald &nbsp;+&nbsp; Lato</div>
+  </div>
+
+  <div class="slide s4">
+    <div class="label">Pairing 04 — Light & Stylish</div>
+    <div class="heading">Space between letters is silence between words.</div>
+    <div class="body-text">Raleway at extra-light weight breathes luxury into every headline. Open Sans delivers on its name — neutral, open, reliable. The combination works across fashion, lifestyle, and product contexts without effort.</div>
+    <div class="font-names">Raleway &nbsp;+&nbsp; Open Sans</div>
+  </div>
+
+  <div class="slide s5">
+    <div class="label">Pairing 05 — System Cohesion</div>
+    <div class="heading">One family. Two voices.</div>
+    <div class="body-text">Roboto Slab and Roboto share the same underlying skeleton, which creates a visual harmony that feels designed rather than chosen. The slab adds warmth to headlines while the sans keeps body text crisp and efficient.</div>
+    <div class="font-names">Roboto Slab &nbsp;+&nbsp; Roboto</div>
+  </div>
+
+  <div class="slide s6">
+    <div class="label">Pairing 06 — Classical & Modern</div>
+    <div class="heading"><em>Letters drawn from history, set in the now.</em></div>
+    <div class="body-text">EB Garamond carries centuries of refinement in each letterform. Nunito softens the contrast, bringing a contemporary warmth to the reading experience — making this pairing feel both authoritative and approachable at once.</div>
+    <div class="font-names">EB Garamond &nbsp;+&nbsp; Nunito</div>
+  </div>
+
+  <div class="slide s7">
+    <div class="label">Pairing 07 — Retro Literary</div>
+    <div class="heading">A geometry of grace and restraint.</div>
+    <div class="body-text">Josefin Sans channels the spirit of 1930s Bauhaus geometric typefaces, while Crimson Text brings a literary, almost bookish quality to the body — the tension between the two is exactly what makes this pairing so distinctive.</div>
+    <div class="font-names">Josefin Sans &nbsp;+&nbsp; Crimson Text</div>
+  </div>
+
+  <div class="slide s8">
+    <div class="label">Pairing 08 — Punchy & Principled</div>
+    <div class="heading">Make it loud. Make it last.</div>
+    <div class="body-text">Archivo Black earns its name — there is nothing subtle about it, and that's the point. Libre Baskerville provides the contrast: a book serif with deep historical roots, reliable at any size, and built for sustained reading.</div>
+    <div class="font-names">Archivo Black &nbsp;+&nbsp; Libre Baskerville</div>
+  </div>
+
+  <div class="slide s9">
+    <div class="label">Pairing 09 — Designed as One</div>
+    <div class="heading">Form follows feeling.</div>
+    <div class="body-text">DM Serif Display and DM Sans were built as counterparts — sharing proportions, spacing rhythm, and optical balance. They pair without friction because they were never meant to be apart. The safest bet on this list.</div>
+    <div class="font-names">DM Serif Display &nbsp;+&nbsp; DM Sans</div>
+  </div>
+
+  <div class="slide s10">
+    <div class="label">Pairing 10 — Technical Aesthetic</div>
+    <div class="heading">Built different.</div>
+    <div class="body-text">Space Grotesk and Space Mono share a quirky, technical DNA that reads as modern and intentional. The monospace body text gives code-like legibility to prose — ideal for developer tools, portfolios, and anything that wants to feel built rather than designed.</div>
+    <div class="font-names">Space Grotesk &nbsp;+&nbsp; Space Mono</div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button id="prev" aria-label="Previous">&#8592;</button>
+  <button id="next" aria-label="Next">&#8594;</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const slideNum = document.getElementById('slideNum');
+  const progress = document.getElementById('progress');
+  let current = 0;
+
+  function go(n) {
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    slideNum.textContent = String(current + 1).padStart(2, '0') + ' / ' + slides.length;
+    progress.style.width = ((current + 1) / slides.length * 100) + '%';
+  }
+
+  document.getElementById('next').addEventListener('click', () => go(current + 1));
+  document.getElementById('prev').addEventListener('click', () => go(current - 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') go(current - 1);
+  });
+
+  // Touch swipe
+  let tx = 0;
+  document.addEventListener('touchstart', e => tx = e.touches[0].clientX);
+  document.addEventListener('touchend', e => {
+    const dx = tx - e.changedTouches[0].clientX;
+    if (Math.abs(dx) > 50) go(current + (dx > 0 ? 1 : -1));
+  });
+
+  go(0);
+</script>
+</body>
+</html>
